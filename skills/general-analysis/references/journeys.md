@@ -47,7 +47,7 @@ For a one-off "what does this look like over 30 days instead?", prefer the `time
 
 ### Sessions
 
-`fullstory:get_sessions_for_journey(journey_id)` returns everyone who passed through the pivot. To narrow to one branch, pass `nodes` — `step` + `node_id` pairs taken from the `fullstory:compute_journey` result, where `step` counts outward from the pivot and must be **≥ 2** (step 1 is the pivot itself). The deepest step you name sets the query depth.
+`fullstory:get_sessions_for_journey(journey_id)` returns everyone who passed through the pivot. To narrow to one branch, pass `nodes`: `step` + `node_id` pairs copied **unchanged** from the `fullstory:compute_journey` result. Both tools number steps the same way (step 1 is the event next to the pivot), so don't add 1. The deepest step you name sets the query depth.
 
 This is how you answer "what's actually going on with that surprising branch?": find the unexpected node in the tree, pull its sessions, then investigate with `references/sessions.md`.
 

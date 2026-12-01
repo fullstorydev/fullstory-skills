@@ -20,7 +20,6 @@ A finding that fails any test is an observation, not a proposal. Put observation
 - `general-analysis`: how to build and compute metrics and segments.
 - `comparisons`: how to structure an A vs B comparison. This skill decides what is worth comparing.
 - `session-review`: deep diagnosis of a single session.
-- If the user only wants to see their Fullstory Opportunities, call `fullstory:get_opportunities` directly and stop. This skill treats that list as things the team already knows, not as the answer.
 
 ## Workflow
 
@@ -129,7 +128,7 @@ Go through the flow one step at a time and list every step that has no metric, s
 
 ### 2f. Sweep for problems nobody built an object for
 
-`fullstory:discover_groups` returns the top frustration and error groups. Its `scope` object accepts `page_ids`, `domains`, `app_names` and `url_paths`, which can be combined. It also accepts a `segment_id` or a `funnel_id`, but not both. Set the time range explicitly: it defaults to the last 24 hours.
+`fullstory:discover_groups` returns the top frustration and error groups. Its `scope` object accepts `page_ids`, `domains`, `app_names` and `url_paths`, which can be combined. It also accepts a `segment_id` or a `funnel_id`, but not both.
 
 ### 2g. Check which tools you have
 
@@ -162,7 +161,7 @@ For a lead from `fullstory:discover_groups`, pass its `default_metric_id`, `grou
 - To say what share of users a problem affects, use `user_percentage_on_page`: the share of people who visited that page. `user_percentage` is the share of everyone in the account, so it makes a problem on a small page look tiny.
 - For the baseline, use `frustration_rate_change` and `error_rate_change`. They already compare users who hit the problem with users on the same page who did not, so you do not need to build a second group.
 
-For a lead from a funnel or metric, measure it with `fullstory:compute_funnel` or `fullstory:compute_metric`. `fullstory:compute_funnel` takes a funnel from `fullstory:build_funnel` or `fullstory:get_funnel`, not one from `fullstory:get_managed_funnels`.
+For a lead from a funnel or metric, measure it with `fullstory:compute_funnel` or `fullstory:compute_metric`.
 
 Every number in the output must include its denominator and time range, so a reader can reproduce it.
 
@@ -178,9 +177,9 @@ Before trusting any number:
 After Step 3, pick the leads you expect to present, at most five plus one or two spares, and pull replays only for those. Replays explain why a measured number looks the way it does. They are not how you find leads. Every proposal must include a replay link, so a lead you do not pull replays for cannot become a proposal.
 
 - Pull 3 to 5 sessions per lead with the tool that matches where the lead came from:
-  - `fullstory:get_sessions_for_opportunity` for a lead from `fullstory:discover_groups`. Set the time range: it defaults to the last 24 hours.
+  - `fullstory:get_sessions_for_opportunity` for a lead from `fullstory:discover_groups`.
   - `fullstory:get_funnel_sessions` for a funnel lead. Pass the 0-indexed step in `completed_step`, and `did_not_complete: true` to get the users who dropped off there.
-  - `fullstory:get_sessions_for_journey` for a journey lead. To get sessions that took a specific path, pass `nodes` as `step` and `node_id` pairs from `fullstory:compute_journey`, and add 1 to each step number: `fullstory:compute_journey` counts the first event after the pivot as step 1, while `fullstory:get_sessions_for_journey` counts the pivot itself as step 1.
+  - `fullstory:get_sessions_for_journey` for a journey lead. To get sessions that took a specific path, pass `nodes` as `step` and `node_id` pairs copied unchanged from `fullstory:compute_journey`. Both tools count the event next to the pivot as step 1, so don't add 1.
   - `fullstory:get_sessions` for a lead from a metric or segment.
 - Copy every `session_url` exactly as returned. Never write one by hand.
 
