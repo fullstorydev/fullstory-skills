@@ -4,7 +4,7 @@ Ask your AI tool what your users actually did, or set up an agent that investiga
 
 ## What is Fullstory?
 
-Fullstory captures how people use your website and mobile apps: every click, page view, error and network request, recorded as session replays. Product, engineering and support teams use it to measure behavior, find where users struggle and see exactly what happened across sessions at great scale.
+Fullstory is a product analytics platform for websites and mobile apps. It shows how people move through your product and where they hit errors, and lets you replay a session to see what happened.
 
 ## What this plugin does
 
@@ -25,9 +25,9 @@ This plugin is built for analytics across many users.
 
 **Claude**
 
-- **Claude app:** Fullstory is a [Verified connector](https://claude.com/marketplace/connectors/fullstory) in the Claude directory. Add it from **Settings > Connectors** and sign in. The connector installs the tools only.
-- **Claude app and Cowork, with skills:** to get the skills and the session-context agent too, add the marketplace from **Customize > + > Create plugin > Add marketplace** with `https://github.com/fullstorydev/fullstory-skills`, then sign in to Fullstory when prompted. On Team and Enterprise plans an Owner or Admin has to enable the plugin for the organization first.
-- **Claude Code:** run `/plugin marketplace add fullstorydev/fullstory-skills`, then `/plugin install fullstory@fullstory`, then `/mcp` to sign in. If the install says the plugin isn't found, restart Claude Code and run it again. See the [Claude Code guide](https://developer.fullstory.com/mcp/client-setup/claude-code/).
+- **Claude app and Cowork:** go to **Customize > Plugins**, open the **Discover** tab, add **Fullstory**, then connect it from the plugin's **Connectors** tab and sign in. On Team and Enterprise plans an Owner may need to turn on the directory first. See the [Claude guide](https://developer.fullstory.com/mcp/client-setup/claude/).
+- **Claude Code:** run `/plugin install fullstory@claude-plugins-official`, then `/mcp` to sign in. See the [Claude Code guide](https://developer.fullstory.com/mcp/client-setup/claude-code/).
+- **Tools only:** Fullstory is also in the [Claude connector directory](https://claude.com/marketplace/connectors/fullstory). Add it from **Settings > Connectors** to get the MCP tools without the skills.
 
 **Cursor**
 
@@ -100,9 +100,9 @@ The **session-context** agent reviews a session in its own context window, so se
 
 ## What it can and can't do
 
-The plugin reads your Fullstory data and never changes captured sessions. When the model builds something, it comes back with a link to open it in Fullstory. Segments are saved under the name the model gives them. Metrics are saved without a name, so they don't show up in your library, and funnels stay unsaved until you save them in Fullstory. The MCP can't rename or delete anything it builds. It also can't change privacy rules or manage users.
+The plugin reads sessions your company has already recorded with Fullstory, and never changes them. When the model builds something, it comes back with a link to open it in Fullstory. Segments are saved under the name the model gives them. Metrics are saved without a name, so they don't show up in your library, and funnels stay unsaved until you save them in Fullstory. The MCP can't rename or delete anything it builds. It also can't change privacy rules or manage users.
 
-Your privacy settings carry over. Masked and excluded data stays masked and excluded, the same as in the Fullstory app, and you see only what your Fullstory login can see. Fine-grained access control isn't supported yet. Each connection covers one Fullstory org, so if you manage several orgs you need a connection for each.
+Your privacy settings carry over. Masked and excluded data stays masked and excluded, the same as in the Fullstory app, and you see only what your Fullstory login can see. Fine-grained access control isn't supported yet. Fullstory asks every company that uses it to tell its own users their sessions are recorded, and to get any consent the law requires. Each connection covers one Fullstory org, so if you manage several orgs you need a connection for each.
 
 ## Links
 

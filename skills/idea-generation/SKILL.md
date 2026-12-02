@@ -24,7 +24,7 @@ A finding that fails any test is an observation, not a proposal. Put observation
 ## Workflow
 
 1. Frame the question and fix the definitions.
-2. Find leads. Start with existing metrics, segments and funnels, because reading them is cheap. Most of the run happens here.
+2. Find leads. Start with the dashboards, metrics, segments and funnels the team already built, because reading them is cheap. Most of the run happens here.
 3. Measure each lead against a baseline.
 4. Pull session replays, only for the leads you plan to present.
 5. Filter, rank and write the proposals.
@@ -96,7 +96,9 @@ Do not conclude that the population cannot be isolated without checking. If noth
 
 ### 2b. Search the objects the team already built
 
-Before building anything, search the metrics, segments and funnels the team already made, with `fullstory:get_metric`, `fullstory:get_segment` and `fullstory:get_funnel`. Search with several terms from the area, such as page names, feature names and event names, not one guess. What the team already built tells you what they already watch, which Step 1c needs.
+If `fullstory:get_dashboard` is in your tool list, start with dashboards, because they are the team's own list of what it watches. If it isn't, skip to the metric, segment and funnel search below and say in the caveats that dashboards couldn't be checked. Search with `fullstory:get_dashboard(regex=...)` using terms from the area, then open the 3 most relevant matches with `fullstory:get_dashboard(id=...)`. Add every card name on each dashboard you open to your known list from Step 1c. A dashboard you found but did not open adds nothing to the list. `fullstory:compute_dashboard(dashboard_id, positions=[...], filters={time range from Step 1d})` returns the cards that touch the area in one call, over the same window as the rest of the run, and those numbers are your first baselines. Pass only the time range: a segment in `filters` replaces each card's own segment. Card names alone do not show what a card breaks down by, so compute the error and event cards that touch the area and read their rows: an error card grouped by message already tracks every message in its rows. A grouped trend card returns its rows without group labels, so you cannot tell which messages it covers: read its `metric_description` with `fullstory:get_metric`, and if that still does not say, treat any lead that card might cover as unconfirmed and say so in the caveats. If a call fails with `unsupported value: NaN`, a rate card in it has no data in the window: compute the other positions without it. Check each lead against those rows and card names before calling it new. A dashboard segment filter, saved or passed in `filters`, replaces each card's own segment; when `fullstory:get_dashboard` shows a saved segment filter, compute those cards on their own instead, over the Step 1d time range: metric cards with `fullstory:compute_metric` and its time override, and funnel cards by calling `fullstory:update_funnel` with that range first, then `fullstory:compute_funnel` on the id it returns (see `references/dashboards.md` in `general-analysis`).
+
+Then search the metrics, segments and funnels the team already made, with `fullstory:get_metric`, `fullstory:get_segment` and `fullstory:get_funnel`. Search with several terms from the area, such as page names, feature names and event names, not one guess. What the team already built tells you what they already watch, which Step 1c needs.
 
 `fullstory:get_managed_funnels` lists a different family: funnels Fullstory maintains for the account. Their ids work with `fullstory:discover_groups` and the Opportunities tools, not with `fullstory:compute_funnel` or `fullstory:get_funnel_sessions`.
 
@@ -251,17 +253,4 @@ Segments you build are saved under the name you give them. Metrics you build are
 
 ## Tool Notes
 
-These behaviors are verified. Missing them has broken past runs.
-
-| Topic | Behavior |
-|---|---|
-| `fullstory:discover_groups` result | Returns `default_metric_id`, `group_id` and `group_id_fallback`. Pass all three to later calls. Dropping the `group_id_fallback` boolean silently matches the wrong group. |
-| Same scope everywhere | `fullstory:get_opportunity_stats` and `fullstory:get_sessions_for_opportunity` both take `scope`. Pass the same scope you gave `fullstory:discover_groups`, or the numbers describe every user in the account. |
-| Percentages that disagree | `user_pct` from `fullstory:discover_groups` is a share of the scope you queried. `user_percentage_on_page` is a share of that page's traffic. State which one each number is. |
-| `fullstory:get_opportunities` percentages | `user_percentage` and `event_percentage` are filled in only when you pass a segment, and return zero otherwise. Even then they are shares of every user in the account. Never report "0% affected" from them. |
-| Short default windows | `fullstory:discover_groups`, `fullstory:get_opportunity_stats` and `fullstory:get_sessions_for_opportunity` all default to the last 24 hours. Pass `relative_time_range` (for example `30d`) or `start_time` and `end_time` on every call so all numbers use the Step 1d time range. `fullstory:build_journey` defaults to the last 7 days, so pass `time_range` there too. |
-| `fullstory:get_sessions_for_opportunity` limit | `limit` defaults to 10 (max 50). |
-| `dropout_at_step` | Used with `funnel_id`, inside `scope`. The default, 0, means the last step (users who dropped out entirely), not the first step. |
-| `compare_to_previous` | A `fullstory:discover_groups` option that compares against the prior window of the same length. `comparison_mode` is `worsening` (default) or `improving`. Confirm the prior window returns non-zero values before trusting any change. |
-| `metric_ids` | Limits `fullstory:discover_groups` to specific signals out of the nine standard ones. Use it when errors crowd out click signals in the area. |
-| Instance ids | In `fullstory:get_opportunity`, the returned `insight_instance_id` is a different id from the `instance_id` you used to look it up. |
+Read `references/tool-notes.md` before Step 2. It lists tool behaviors that have broken past runs: which ids to carry forward, which percentages mean what, and which calls default to the last 24 hours.
