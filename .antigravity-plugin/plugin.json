@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "fullstory",
   "displayName": "Fullstory",
-  "version": "0.2.4",
+  "version": "0.2.5",
   "description": "Product analytics with receipts. Build segments, compute metrics and funnels, and pull the real session replays behind every number, from your Fullstory data.",
   "logo": "assets/icon.svg",
   "suggestedPrompts": [

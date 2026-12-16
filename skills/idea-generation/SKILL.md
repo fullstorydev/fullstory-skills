@@ -56,7 +56,7 @@ Send one message and skip any question the request already answers:
 
 The second question matters most, because anything the team already knows cannot count as new. If the user does not know or does not answer, build the known list yourself in Step 2 from the existing objects and from `fullstory:get_opportunities`, and list what you excluded in the output.
 
-Do not ask for permission to start or for how much to cover. Decide the scope yourself, run it, and report what you covered.
+Once the user has answered or skipped these questions, decide the scope yourself, run it, and report what you covered.
 
 ### 1d. Fix five definitions before computing anything
 

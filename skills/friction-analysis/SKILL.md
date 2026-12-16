@@ -127,7 +127,7 @@ Pull 2 to 3 sessions per finding with `fullstory:get_sessions_for_opportunity`, 
 
 **Never describe a session you cannot link.** If a sentence says what a user did, the `session_url` goes next to it. "Session available on request" means you did not open one, so cut the sentence.
 
-Pull more than you need and replace any session that turns out to be a different problem, automated, or an unrelated exit. Never count one you dropped.
+Pull one or two spare sessions per finding so you can replace any session that turns out to be a different problem, automated, or an unrelated exit. Never count one you dropped.
 
 Events don't show the screen; for any claim about what a user saw, open the session, look at the screen at that moment, then close the session. The `session-review` skill says which tools do each step. Two identical screenshots from different times mean the tool returned the wrong frame; fall back to event order and say so. Before recommending an error message, check whether one already appears.
 

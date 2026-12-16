@@ -44,7 +44,7 @@ Each returns `matching_sessions` and `matching_users` alongside the capped list,
 4. Synthesize: "Rage clicks on checkout are concentrated on the 'Apply Coupon' button — in 4 of 5 sessions users clicked it repeatedly with no visible response"
 5. Present session URLs as evidence for the conclusion, not as homework for the user
 
-Start with 3–5. If the pattern is clear, stop. If it isn't, pull more — isolated contexts mean extra sessions cost you nothing in the main window. Use judgment on when the evidence is enough.
+Start with 3–5. If the pattern is clear, stop. If it isn't, pull a few more. Each session is reviewed in its own context, so extra sessions don't crowd the main conversation. Use judgment on when the evidence is enough.
 
 ## Watching what the user saw
 
