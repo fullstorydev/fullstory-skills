@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.fullstorydev/fullstory",
+  "title": "Fullstory",
+  "description": "Query Fullstory behavioral analytics, funnels, metrics, and session replays from your AI client.",
+  "repository": {
+    "url": "https://github.com/fullstorydev/fullstory-skills",
+    "source": "github"
+  },
+  "websiteUrl": "https://developer.fullstory.com/mcp/introduction/",
+  "version": "0.2.5",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.fullstory.com/mcp/fullstory"
+    }
+  ]
+}
